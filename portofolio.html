@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio - Ahmad Syaifullah | Junior Akuntan</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ==================== */
+        /* CSS Dasar & Reset */
+        /* ==================== */
+        :root {
+            --color-primary: #007bff; /* Biru terang */
+            --color-secondary: #0056b3; /* Biru gelap */
+            --color-white: #ffffff;
+            --color-light-gray: #f8f9fa;
+            --color-dark-gray: #343a40;
+            --font-family-sans: 'Poppins', sans-serif;
+            --padding-section: 60px 20px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-family-sans);
+            color: var(--color-dark-gray);
+            line-height: 1.6;
+            background-color: var(--color-white);
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: var(--color-primary);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        h1, h2, h3 {
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        section {
+            padding: var(--padding-section);
+            min-height: 80vh; 
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            color: var(--color-secondary);
+        }
+
+        /* ==================== */
+        /* Header / Navbar */
+        /* ==================== */
+        .header {
+            background: var(--color-white);
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease-in-out;
+            z-index: 1000;
+        }
+
+        .header.sticky {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .nav-list {
+            display: flex;
+        }
+
+        .nav-list li {
+            margin-left: 30px;
+        }
+
+        .nav-list a {
+            color: var(--color-dark-gray);
+            font-weight: 600;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-list a:hover {
+            color: var(--color-primary);
+        }
+
+        .nav-list a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--color-primary);
+            transition: width 0.3s ease-in-out;
+        }
+
+        .nav-list a:hover::after {
+            width: 100%;
+        }
+
+        /* Tombol menu untuk tampilan mobile: Perbaikan Tampilan */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8em;
+            cursor: pointer;
+            color: var(--color-dark-gray);
+            padding: 5px 10px; /* Tambah padding agar mudah diklik */
+            border-radius: 4px;
+            transition: color 0.3s;
+        }
+        
+        .menu-toggle:hover {
+            color: var(--color-primary);
+        }
+
+        /* ==================== */
+        /* Hero Section */
+        /* ==================== */
+        #home {
+            background-color: var(--color-light-gray);
+            display: flex;
+            align-items: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .profile-pic img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: cover; /* foto tidak terpotong */
+            object-position: center;
+            display: block;
+            
+        }
+        .profile-pic {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            border: 5px solid var(--color-white);
+            box-shadow: 0 0 0 5px var(--color-primary);
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+        }
+
+        .hero-content h1 {
+            font-size: 3.5em;
+            color: var(--color-dark-gray);
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8em;
+            color: var(--color-primary);
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.1em;
+            max-width: 600px;
+            margin-bottom: 30px;
+        }
+
+        .btn-primary {
+            display: inline-block;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 12px 30px;
+            border-radius: 5px;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-secondary);
+            transform: translateY(-2px);
+        }
+
+        /* ==================== */
+        /* About Section */
+        /* ==================== */
+        #about {
+            background-color: var(--color-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .about-content {
+            max-width: 800px;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        /* ... (CSS Portfolio, Contact, Footer sama) ... */
+        
+        /* ==================== */
+        /* Portfolio Section */
+        /* ==================== */
+        #portfolio {
+            background-color: var(--color-light-gray);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-card {
+            background-color: var(--color-white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            text-align: center;
+            padding: 20px;
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .portfolio-card h3 {
+            margin-top: 10px;
+            font-size: 1.4em;
+            color: var(--color-secondary);
+        }
+
+        .portfolio-card p {
+            color: #6c757d;
+            font-size: 0.9em;
+        }
+
+        .card-placeholder {
+            height: 150px;
+            background-color: #e9ecef;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-dark-gray);
+            font-weight: 600;
+        }
+
+        /* ==================== */
+        /* Contact Section */
+        /* ==================== */
+        #contact {
+            background-color: var(--color-white);
+        }
+
+        .contact-layout {
+            display: flex;
+            gap: 50px;
+            align-items: flex-start;
+        }
+
+        .contact-form-container, .social-media-container {
+            padding: 20px;
+            border-radius: 8px;
+            background-color: var(--color-light-gray);
+        }
+
+        .contact-form-container {
+            flex: 2;
+        }
+
+        .social-media-container {
+            flex: 1;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            padding: 30px;
+        }
+
+        .contact-form label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: var(--color-dark-gray);
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #ced4da;
+            border-radius: 4px;
+            font-family: var(--font-family-sans);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .social-media-container h3 {
+            margin-bottom: 20px;
+            color: var(--color-white);
+        }
+
+        .social-links li {
+            margin-bottom: 10px;
+        }
+
+        .social-links a {
+            color: var(--color-white);
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+        }
+        
+        .social-links a:hover {
+            color: #cce5ff;
+        }
+
+        .social-links a::before {
+             /* Placeholder Icon/Emoji */
+             content: "🔗"; 
+             margin-right: 10px;
+             font-size: 1.2em;
+        }
+        
+        /* ==================== */
+        /* Footer */
+        /* ==================== */
+        .footer {
+            background-color: var(--color-dark-gray);
+            color: var(--color-white);
+            text-align: center;
+            padding: 20px 0;
+            font-size: 0.9em;
+        }
+
+        /* ==================== */
+        /* Responsiveness (Mobile/Tablet Menu) */
+        /* ==================== */
+        @media (max-width: 992px) {
+            .contact-layout {
+                flex-direction: column;
+            }
+            .contact-form-container, .social-media-container {
+                width: 100%;
+            }
+        }
+
+        @media (max-width: 768px) {
+            /* Navbar Mobile */
+            .nav-list {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 70px; /* Sesuaikan dengan tinggi header */
+                left: 0;
+                width: 100%;
+                background-color: var(--color-white);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+                z-index: 999;
+                padding: 10px 0;
+                border-top: 1px solid var(--color-light-gray);
+                text-align: center; /* Teks di tengah */
+            }
+
+            .nav-list.active {
+                display: flex;
+            }
+
+            .nav-list li {
+                margin: 0;
+                padding: 15px 20px; /* Padding lebih besar */
+                border-bottom: 1px solid var(--color-light-gray);
+                width: 100%;
+            }
+            
+            .nav-list a {
+                display: block; /* Agar link memenuhi seluruh area li */
+            }
+
+            .nav-list li:last-child {
+                border-bottom: none;
+            }
+
+            .menu-toggle {
+                display: block;
+                /* Gunakan warna primer saat menu aktif */
+                color: var(--color-primary); 
+            }
+
+            /* Hero Section Mobile */
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+
+            .hero-content h2 {
+                font-size: 1.4em;
+            }
+
+            /* Section Title Mobile */
+            .section-title {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="main-header">
+        <div class="container navbar">
+            <div class="logo">Ahmad S.</div>
+            <div class="menu-toggle" id="menu-toggle">☰</div>
+            <nav>
+                <ul class="nav-list" id="nav-list">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#portfolio">Portfolio</a></li>
+                    <li><a href="https://blog.ahmadsyaifullah.my.id" target="_blank">Blog</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="home">
+        <div class="container hero-content">
+            <div class="profile-pic">
+                <img src="photoprofile.jpg" alt="Ahmad Syaifullah Profile Picture">
+            </div>
+            <h1>Ahmad Syaifullah</h1>
+            <h2>Junior Akuntan</h2>
+            <p>Seorang junior akuntan yang suka belajar banyak hal dan membuat video tutorial di YouTube.</p>
+            <a href="#contact" class="btn-primary">Contact Me</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <div class="container about-content">
+            <h2 class="section-title">Tentang Saya</h2>
+            <p>Halo! Saya Ahmad, seorang profesional yang bersemangat di bidang akuntansi. Saya memiliki dedikasi kuat dalam menjaga ketelitian data keuangan dan menyukai tantangan untuk meningkatkan efisiensi proses kerja.</p>
+            <p>Selain pekerjaan utama, saya juga memiliki minat besar dalam dunia teknologi dan edukasi, yang saya salurkan melalui pembuatan **video tutorial di YouTube**. Saya percaya bahwa kombinasi antara keahlian akuntansi dan kemampuan digital adalah kunci untuk menghadapi dunia kerja modern.</p>
+            
+            </div>
+    </section>
+
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Portfolio & Proyek</h2>
+            <div class="portfolio-grid">
+                <div class="portfolio-card">
+                    <div class="card-placeholder">Proyek 1 (Laporan Keuangan)</div>
+                    <h3>Analisis Laporan Keuangan</h3>
+                    <p>Studi kasus penyusunan dan analisis laporan keuangan perusahaan manufaktur.</p>
+                </div>
+                <div class="portfolio-card">
+                    <div class="card-placeholder">Proyek 2 (Sistem Akuntansi)</div>
+                    <h3>Implementasi Sistem Akuntansi</h3>
+                    <p>Penggunaan software akuntansi untuk otomatisasi pembukuan harian.</p>
+                </div>
+                <div class="portfolio-card">
+                    <div class="card-placeholder">Proyek 3 (Video Tutorial)</div>
+                    <h3>Video Tutorial YouTube</h3>
+                    <p>Rangkaian video edukasi tentang penggunaan Excel untuk akuntansi.</p>
+                </div>
+                <div class="portfolio-card">
+                    <div class="card-placeholder">Proyek 4 (Pajak)</div>
+                    <h3>Penghitungan dan Pelaporan Pajak</h3>
+                    <p>Simulasi penghitungan PPN dan PPh Pasal 21.</p>
+                </div>
+                <div class="portfolio-card">
+                    <div class="card-placeholder">Proyek 5 (Auditing)</div>
+                    <h3>Prosedur Audit Internal</h3>
+                    <p>Drafting ceklis dan prosedur untuk audit operasional.</p>
+                </div>
+                <div class="portfolio-card">
+                    <div class="card-placeholder">Proyek 6 (Personal)</div>
+                    <h3>Manajemen Keuangan Pribadi</h3>
+                    <p>Aplikasi *spreadsheet* untuk pengelolaan keuangan dan anggaran pribadi.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="contact-layout">
+                
+                <div class="contact-form-container">
+                    <h3>Kirim Pesan Langsung</h3>
+                    <form id="contact-form" class="contact-form">
+                        <label for="nama">Nama</label>
+                        <input type="text" id="nama" name="nama" required placeholder="Nama Lengkap Anda">
+
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required placeholder="email@contoh.com">
+
+                        <label for="pesan">Pesan</label>
+                        <textarea id="pesan" name="pesan" required placeholder="Pesan yang ingin Anda sampaikan"></textarea>
+
+                        <button type="submit" class="btn-primary">Kirim Pesan</button>
+                        <div id="form-message" style="margin-top: 15px; font-weight: 600;"></div>
+                    </form>
+                </div>
+
+                <div class="social-media-container">
+                    <h3>Media Sosial</h3>
+                    <p style="margin-bottom: 25px; font-size: 0.9em;">Terhubung dengan saya di platform berikut:</p>
+                    <ul class="social-links">
+                        <li><a href="https://instagram.com/ahm_syaifullah" target="_blank">Instagram: @ahm_syaifullah</a></li>
+                        <li><a href="https://linkedin.com/in/ahmsyaifullah" target="_blank">LinkedIn: ahmsyaifullah</a></li>
+                        <li><a href="https://youtube.com/ragamtutorialid" target="_blank">YouTube: ragamtutorialid</a></li>
+                        <li><a href="mailto:kontak@ahnadsyaifullah.my.id">Email: kontak@ahnadsyaifullah.my.id</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>Copyright &copy; <span id="current-year"></span> Ahmad Syaifullah. All rights reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Data dan Elemen
+            const EMAIL_KONTAK = "kontak@ahnadsyaifullah.my.id";
+            const currentYearSpan = document.getElementById('current-year');
+            const header = document.getElementById('main-header');
+            const navLinks = document.querySelectorAll('.nav-list a');
+            const menuToggle = document.getElementById('menu-toggle');
+            const navList = document.getElementById('nav-list');
+            const contactForm = document.getElementById('contact-form');
+            const formMessage = document.getElementById('form-message');
+
+            /* --- 1. Copyright Otomatis --- */
+            currentYearSpan.textContent = new Date().getFullYear();
+
+            /* --- 2. Navbar Sticky --- */
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    header.classList.add('sticky');
+                } else {
+                    header.classList.remove('sticky');
+                }
+            });
+
+            /* --- 3. Smooth Scroll untuk Link Internal & Menu Toggle --- */
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    const targetId = this.getAttribute('href');
+                    
+                    // Hanya lakukan preventDefault dan smooth scroll jika link adalah internal (#id)
+                    if (targetId.startsWith('#')) {
+                        e.preventDefault(); 
+                        const targetElement = document.querySelector(targetId);
+
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+
+                    // Tutup menu mobile setelah klik (untuk link internal maupun eksternal)
+                    if (navList.classList.contains('active')) {
+                        navList.classList.remove('active');
+                    }
+                });
+            });
+
+            // Toggle menu mobile
+            menuToggle.addEventListener('click', () => {
+                navList.classList.toggle('active');
+            });
+            
+            /* --- 4. Validasi Sederhana Form Kontak --- */
+            contactForm.addEventListener('submit', function(e) {
+                e.preventDefault(); 
+
+                const nama = document.getElementById('nama').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const pesan = document.getElementById('pesan').value.trim();
+
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                
+                formMessage.style.color = 'red';
+                formMessage.textContent = '';
+
+                if (nama === "" || email === "" || pesan === "") {
+                    formMessage.textContent = '⚠️ Semua field harus diisi.';
+                    return;
+                }
+
+                if (!emailRegex.test(email)) {
+                    formMessage.textContent = '⚠️ Format email tidak valid.';
+                    return;
+                }
+
+                // Jika validasi berhasil:
+                formMessage.style.color = 'green';
+                formMessage.textContent = `✅ Pesan Anda telah berhasil dikirim! Kami akan menghubungi Anda di ${email} atau bisa langsung email ke ${EMAIL_KONTAK}.`;
+                
+                // Di dunia nyata, di sini kode untuk mengirim data ke server akan ditambahkan
+                
+                contactForm.reset();
+            });
+        });
+    </script>
+</body>
+</html>
